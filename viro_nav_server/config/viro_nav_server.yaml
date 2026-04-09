@@ -1,0 +1,5 @@
+viro_nav_server:
+  ros__parameters:
+    viro_nav_server_loop_hz: 10.0
+    goal_tolerance_xy: 0.2
+    publish_stop_velocity_hz: 10.0

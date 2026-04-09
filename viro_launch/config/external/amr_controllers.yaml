@@ -1,0 +1,44 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 50
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+    
+diff_drive_controller:
+  ros__parameters:
+    # Joint mapping (Matches URDF)
+    left_wheel_names: ["wheel_left_joint"]
+    right_wheel_names: ["wheel_right_joint"]
+
+    # Kinematics
+    wheel_separation: 0.288
+    wheel_radius: 0.033
+
+    # Odometry and TF (Stellar setup)
+    publish_rate: 50.0
+    use_stamped_vel: false
+    open_loop: false
+    enable_odom_tf: false # | if robot_localization is publishing TF, then this should be false.
+    base_frame_id: base_footprint # Anchored at ground for accurate SLAM/Nav
+    odom_frame_id: odom
+    
+    # IMU Integration
+    enable_imu_tf: false    # | if robot_localization is publishing TF, then this should be false.
+    imu_frame_id: imu_link
+
+    # Velocity and Acceleration Limits
+    linear.x.has_velocity_limits: true
+    linear.x.max_velocity: 1.0
+    linear.x.min_velocity: -1.0
+    linear.x.has_acceleration_limits: true
+    linear.x.max_acceleration: 1.0
+    
+    angular.z.has_velocity_limits: true
+    angular.z.max_velocity: 2.0
+    angular.z.min_velocity: -2.0
+    angular.z.has_acceleration_limits: true
+    angular.z.max_acceleration: 2.0

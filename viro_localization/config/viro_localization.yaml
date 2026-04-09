@@ -1,0 +1,18 @@
+viro_localization:
+  ros__parameters:
+    loop_mcl_hz: 10.0
+    particle_size: 1000
+    initial_pose_x: 8.0
+    initial_pose_y: 9.5
+    initial_pose_a: 0.3
+    map_frame: "map"
+    odom_frame: "odom"
+    robot_frame: "base_footprint"
+    alpha_trans_trans: 0.05
+    alpha_trans_rotate: 0.02
+    alpha_rotate_trans: 0.02
+    alpha_rotate_rotate: 0.05
+    update_min_d: 0.05
+    update_min_a: 0.05
+    likelihood_dist: 0.5
+    publish_particles_scan_match_point: false

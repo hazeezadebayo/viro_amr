@@ -1,0 +1,45 @@
+cmake_minimum_required(VERSION 3.8)
+project(viro_map_server)
+
+if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  add_compile_options(-O3 -Wall -Wextra -Wpedantic)
+endif()
+
+find_package(ament_cmake_auto REQUIRED)
+
+ament_auto_find_build_dependencies()
+
+ament_auto_add_library(${PROJECT_NAME} SHARED
+  src/viro_map_server.cpp
+)
+
+target_link_libraries(${PROJECT_NAME} ${YAML_CPP_LIBRARIES})
+
+rclcpp_components_register_nodes(${PROJECT_NAME}
+  PLUGIN "viro_nav::ViroMapServer"
+  EXECUTABLE ${PROJECT_NAME}
+)
+
+install(TARGETS ${PROJECT_NAME}
+  DESTINATION lib/${PROJECT_NAME}
+)
+
+install(TARGETS ${PROJECT_NAME}
+  ARCHIVE DESTINATION lib
+  LIBRARY DESTINATION lib
+  RUNTIME DESTINATION bin
+)
+
+add_executable(viro_map_server_node src/viro_map_server_main.cpp)
+target_link_libraries(viro_map_server_node ${PROJECT_NAME} ${YAML_CPP_LIBRARIES})
+ament_target_dependencies(viro_map_server_node rclcpp viro_nav_msgs)
+install(TARGETS viro_map_server_node DESTINATION lib/${PROJECT_NAME})
+
+if(BUILD_TESTING)
+  find_package(ament_lint_auto REQUIRED)
+  set(ament_cmake_copyright_FOUND TRUE)
+  set(ament_cmake_cpplint_FOUND TRUE)
+  ament_lint_auto_find_test_dependencies()
+endif()
+
+ament_auto_package(USE_SCOPED_HEADER_INSTALL_DIR)

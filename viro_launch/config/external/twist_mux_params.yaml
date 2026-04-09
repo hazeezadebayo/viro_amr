@@ -1,0 +1,15 @@
+twist_mux:
+  ros__parameters:
+    topics:
+      nav2_drive:
+        topic   : cmd_vel_nav
+        timeout : 0.5
+        priority: 10
+      dock_drive:
+        topic   : cmd_vel_dock
+        timeout : 0.5
+        priority: 40
+      manual_drive: 
+        topic   : cmd_vel_manual
+        timeout : 0.5
+        priority: 100

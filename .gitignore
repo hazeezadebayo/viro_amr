@@ -1,0 +1,37 @@
+# ROS 2 & Node.js Workspace Ignores
+
+# ROS 2 Build Artifacts
+build/
+install/
+log/
+.colcon/
+
+# Python Ignores
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Node.js Ignores (Viro Websocket)
+node_modules/
+npm-debug.log*
+
+# Git/System Ignores
+.DS_Store
+Thumbs.db
+
+# ROS 2 Data & Logs
+*.bag
+*.mcap
+output_log.md
+.gemini/
+
+# IDE Ignores
+.vscode/
+.idea/
+*.swp
+*.swo

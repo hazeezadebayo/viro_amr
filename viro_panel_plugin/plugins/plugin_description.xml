@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<library path="viro_panel_plugin">
+  <class name="viro_panel_plugin/ViroPanel"
+    type="viro_panel_plugin::ViroPanel"
+    base_class_type="rviz_common::Panel">
+    <description>Unified Viro AMR Navigation and Fleet Management Panel</description>
+  </class>
+</library>

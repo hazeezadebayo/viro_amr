@@ -1,0 +1,121 @@
+<launch>
+  <arg name ="map_yaml"       default="/home/viro_ws/src/viro/viro_launch/maps/environment_map.yaml"/>
+  <arg name ="waypoint_yaml"  default="$(find-pkg-share viro_launch)/config/waypoint.yaml"/>
+  <arg name ="rviz_config"    default="$(find-pkg-share viro_launch)/config/viro_nav.rviz"/>
+  <arg name ="use_sim_time"    default="true"/>
+  <arg name ="use_ekf"         default="false"/>
+
+
+  <!-- Map Server -->
+  <node pkg="viro_map_server" exec="viro_map_server_node" name="viro_map_server" namespace="">
+    <param name="map_yaml_path"               value="$(var map_yaml)"/>
+    <param name="use_sim_time"                value="$(var use_sim_time)"/>
+  </node>
+
+
+  <!-- Costmap 2D -->
+  <node pkg="viro_costmap_2d" exec="viro_costmap_2d_node" name="viro_costmap_2d" namespace="">
+    <param name="inflation_layer.inflation_radius"  value="5.0"/>
+    <param name="obstacle_layer.inflation_radius"   value="5.0"/>
+    <param name="obstacle_layer.obstacle_range"     value="3."/>
+    <param name="publish_global_costmap_hz"          value="1.0"/>
+    <param name="rolling_window"                    value="true"/>
+    <param name="local_width"                       value="1.2"/>
+    <param name="local_height"                      value="0.8"/>
+    <param name="publish_local_costmap_hz"          value="10.0"/>
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+
+
+  <!-- Localization (MCL) -->
+  <node pkg="viro_localization" exec="viro_mcl_node" name="viro_mcl_node" namespace="">
+    <param name="loop_mcl_hz"                         value="10."/>
+    <param name="particle_size"                       value="1000"/>
+    <param name="initial_pose_x"                      value="0.0"/>
+    <param name="initial_pose_y"                      value="0.0"/>
+    <param name="initial_pose_a"                      value="0.0"/>
+    <param name="map_frame"                           value="map"/>
+    <param name="odom_frame"                          value="odom"/>
+    <param name="robot_frame"                         value="base_footprint"/>
+    <param name="alpha_trans_trans"                   value="0.05"/>
+    <param name="alpha_trans_rotate"                  value="0.02"/>
+    <param name="alpha_rotate_trans"                  value="0.02"/>
+    <param name="alpha_rotate_rotate"                 value="0.05"/>
+    <param name="likelihood_dist"                     value="0.5"/>
+    <param name="publish_particles_scan_match_point"  value="false"/>
+    <param name="use_sim_time"                        value="$(var use_sim_time)"/>
+  </node>
+
+
+  <!-- Visual Inertial Odometry (VIO) -->
+  <node pkg="viro_localization" exec="viro_vio_node" name="viro_vio_node" namespace="">
+    <param name="camera_topic"  value="/camera/rgb/image_raw"/>
+    <param name="imu_topic"     value="/imu"/>
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+
+
+  <!-- Scan Matching Odometry -->
+  <node pkg="viro_localization" exec="viro_scanmatching_node" name="viro_scanmatching_node" namespace="">
+    <param name="scan_topic" value="/scan"/>
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+
+
+  <!-- Robot Localization (EKF) - Temporarily disabled for diagnostic testing -->
+  <!--
+  THIS REQUIRES FINE TUNNING...
+  -->
+  <node pkg="robot_localization" exec="ekf_node" name="ekf_filter_node" output="screen" if="$(var use_ekf)">
+    <param from="$(find-pkg-share viro_launch)/config/external/ekf_params.yaml"/>
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+    <remap from="odometry/filtered" to="/odom"/>
+  </node>
+
+
+  <!-- Global Planner (A*) -->
+  <node pkg="viro_planner" exec="viro_planner_node" name="viro_planner" namespace="">
+    <param name="use_dijkstra"                value="false"/>
+    <param name="publish_searched_map"        value="true"/>
+    <param name="update_path_weight"          value="0.05"/>
+    <param name="smooth_path_weight"          value="0.8"/>
+    <param name="iteration_delta_threshold"   value="1.e-6"/>
+    <param name="use_sim_time"                value="$(var use_sim_time)"/>
+  </node>
+
+
+  <!-- Local Controller (MPC) -->
+  <node pkg="viro_controller" exec="viro_controller_node" name="viro_controller" namespace="">
+    <param name="dt"                                   value="0.1"/>
+    <param name="horizon"                              value="10"/>
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+
+
+  <!-- Navigation Server (Action Server) -->
+  <node pkg="viro_nav_server" exec="viro_nav_server_node" name="viro_nav_server" namespace="">
+    <param name="viro_nav_server_loop_hz"        value="10."/>
+    <param name="goal_tolerance_xy"             value="0.2"/>
+    <param name="publish_stop_velocity_hz"      value="10."/>
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+    <remap from="cmd_vel" to="cmd_vel_nav"/>
+  </node>
+
+
+  <!-- Twist Mux -->
+  <node pkg="twist_mux" exec="twist_mux" name="twist_mux" output="screen">
+    <remap from="cmd_vel_out" to="/cmd_vel"/>
+    <param from="$(find-pkg-share viro_launch)/config/external/twist_mux_params.yaml"/>
+  </node>
+
+
+  <!-- Coverage Planner -->
+  <include file="$(find-pkg-share viro_coverage_planner)/launch/path_coverage.launch.py">
+    <arg name="use_sim_time" value="$(var use_sim_time)"/>
+  </include>
+
+
+  <node pkg="rviz2" exec="rviz2" name="rviz2" namespace="" args="-d $(var rviz_config)">
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+</launch>

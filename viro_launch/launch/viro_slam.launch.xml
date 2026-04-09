@@ -1,0 +1,12 @@
+<launch>
+  <arg name="use_ekf" default="false"/>
+  <arg name="use_sim_time" default="true"/>
+
+  <node pkg="viro_rbpf_slam" exec="rbpf_slam_node.py" name="viro_rbpf_slam" output="screen">
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+
+  <node pkg="rviz2" exec="rviz2" name="rviz2" args="-d $(find-pkg-share viro_launch)/config/mapping.rviz">
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+</launch>

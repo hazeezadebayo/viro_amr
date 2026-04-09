@@ -1,0 +1,11 @@
+# Goal
+geometry_msgs/PoseStamped[] poses
+float64 dwell_time_sec
+---
+# Result
+bool success
+---
+# Feedback
+int32 current_index
+float32 distance_remaining
+int32 navigation_status

@@ -1,0 +1,7 @@
+<library path="viro_hardware_interface">
+  <class name="viro_hardware/ViroHardwareInterface"
+         type="viro_hardware::ViroHardwareInterface"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>Hardware interface for Viro AMR (Serial/Modular)</description>
+  </class>
+</library>

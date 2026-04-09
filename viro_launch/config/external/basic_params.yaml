@@ -1,0 +1,884 @@
+amcl:
+  ros__parameters:
+    use_sim_time: True
+    alpha1: 0.2
+    alpha2: 0.2
+    alpha3: 0.2
+    alpha4: 0.2
+    alpha5: 0.2
+    base_frame_id: "base_footprint"
+    beam_skip_distance: 0.5
+    beam_skip_error_threshold: 0.9
+    beam_skip_threshold: 0.3
+    do_beamskip: false
+    global_frame_id: "map"
+    lambda_short: 0.1
+    laser_likelihood_max_dist: 2.0
+    laser_max_range: 100.0
+    laser_min_range: -1.0
+    laser_model_type: "likelihood_field"
+    max_beams: 60
+    max_particles: 2000
+    min_particles: 500
+    odom_frame_id: "odom"
+    pf_err: 0.05
+    pf_z: 0.99
+    recovery_alpha_fast: 0.0
+    recovery_alpha_slow: 0.0
+    resample_interval: 1
+    robot_model_type: "nav2_amcl::DifferentialMotionModel"
+    save_pose_rate: 0.5
+    sigma_hit: 0.2
+    tf_broadcast: true
+    transform_tolerance: 1.0
+    update_min_a: 0.2
+    update_min_d: 0.25
+    z_hit: 0.5
+    z_max: 0.05
+    z_rand: 0.5
+    z_short: 0.05
+    scan_topic: scan
+    map_topic: map
+    set_initial_pose: true
+    initial_pose:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      yaw: 0.0
+
+amcl_map_client:
+  ros__parameters:
+    use_sim_time: True
+
+amcl_rclcpp_node:
+  ros__parameters:
+    use_sim_time: True
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+bt_navigator:
+  ros__parameters:
+    use_sim_time: False
+    global_frame: map
+    robot_base_frame: base_footprint
+    odom_topic: /odom
+    default_bt_xml_filename: "/opt/ros/humble/share/nav2_bt_navigator/behavior_trees/navigate_to_pose_w_replanning_and_recovery.xml"
+    # default_bt_xml_filename: "navigate_w_replanning_and_recovery.xml"
+    bt_loop_duration: 10
+    default_server_timeout: 20
+    enable_groot_monitoring: True
+    groot_zmq_publisher_port: 1666
+    groot_zmq_server_port: 1667
+    navigate_to_pose:
+      plugin: "nav2_bt_navigator::NavigateToPoseNavigator"
+    navigate_through_poses:
+      plugin: "nav2_bt_navigator::NavigateThroughPosesNavigator"
+    plugin_lib_names:
+      - nav2_compute_path_to_pose_action_bt_node
+      - nav2_compute_path_through_poses_action_bt_node
+      - nav2_smooth_path_action_bt_node
+      - nav2_follow_path_action_bt_node
+      - nav2_spin_action_bt_node
+      - nav2_wait_action_bt_node
+      - nav2_assisted_teleop_action_bt_node
+      - nav2_back_up_action_bt_node
+      - nav2_drive_on_heading_bt_node
+      - nav2_clear_costmap_service_bt_node
+      - nav2_is_stuck_condition_bt_node
+      - nav2_goal_reached_condition_bt_node
+      - nav2_goal_updated_condition_bt_node
+      - nav2_globally_updated_goal_condition_bt_node
+      - nav2_is_path_valid_condition_bt_node
+      - nav2_initial_pose_received_condition_bt_node
+      - nav2_reinitialize_global_localization_service_bt_node
+      - nav2_rate_controller_bt_node
+      - nav2_distance_controller_bt_node
+      - nav2_speed_controller_bt_node
+      - nav2_truncate_path_action_bt_node
+      - nav2_truncate_path_local_action_bt_node
+      - nav2_goal_updater_node_bt_node
+      - nav2_recovery_node_bt_node
+      - nav2_pipeline_sequence_bt_node
+      - nav2_round_robin_node_bt_node
+      - nav2_transform_available_condition_bt_node
+      - nav2_time_expired_condition_bt_node
+      - nav2_path_expiring_timer_condition
+      - nav2_distance_traveled_condition_bt_node
+      - nav2_single_trigger_bt_node
+      - nav2_goal_updated_controller_bt_node
+      - nav2_is_battery_low_condition_bt_node
+      - nav2_navigate_through_poses_action_bt_node
+      - nav2_navigate_to_pose_action_bt_node
+      - nav2_remove_passed_goals_action_bt_node
+      - nav2_planner_selector_bt_node
+      - nav2_controller_selector_bt_node
+      - nav2_goal_checker_selector_bt_node
+      - nav2_controller_cancel_bt_node
+      - nav2_path_longer_on_approach_bt_node
+      - nav2_wait_cancel_bt_node
+      - nav2_spin_cancel_bt_node
+      - nav2_back_up_cancel_bt_node
+      - nav2_assisted_teleop_cancel_bt_node
+      - nav2_drive_on_heading_cancel_bt_node
+      - nav2_is_battery_charging_condition_bt_node
+
+bt_navigator_navigate_through_poses_rclcpp_node:
+  ros__parameters:
+    use_sim_time: True
+
+bt_navigator_navigate_to_pose_rclcpp_node:
+  ros__parameters:
+    use_sim_time: True
+
+bt_navigator_rclcpp_node:
+  ros__parameters:
+    use_sim_time: True
+
+
+
+
+
+
+
+
+
+
+controller_server:
+  ros__parameters:
+    use_sim_time: True
+    controller_frequency: 10.0
+    min_x_velocity_threshold: 0.001
+    min_y_velocity_threshold: 0.5
+    min_theta_velocity_threshold: 0.001
+    failure_tolerance: 0.3
+    progress_checker_plugin: "progress_checker"
+    goal_checker_plugins: ["general_goal_checker"] 
+    controller_plugins: ["FollowPath"]
+
+    # Progress checker parameters
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+      required_movement_radius: 0.5
+      movement_time_allowance: 10.0
+    
+    general_goal_checker:
+      stateful: True
+      plugin: "nav2_controller::SimpleGoalChecker"
+      xy_goal_tolerance: 0.25
+      yaw_goal_tolerance: 0.25
+
+    # DWB parameters
+    FollowPath:
+      plugin: "dwb_core::DWBLocalPlanner"
+      debug_trajectory_details: True
+      min_vel_x: 0.0
+      min_vel_y: 0.0
+      max_vel_x: 0.22
+      max_vel_y: 0.0
+      max_vel_theta: 1.0
+      min_speed_xy: 0.0
+      max_speed_xy: 0.22
+      min_speed_theta: 0.0
+      # Add high threshold velocity for turtlebot 3 issue.
+      # https://github.com/ROBOTIS-GIT/turtlebot3_simulations/issues/75
+      acc_lim_x: 2.5
+      acc_lim_y: 0.0
+      acc_lim_theta: 3.2
+      decel_lim_x: -2.5
+      decel_lim_y: 0.0
+      decel_lim_theta: -3.2
+      vx_samples: 20
+      vy_samples: 0
+      vtheta_samples: 40
+      sim_time: 1.5
+      linear_granularity: 0.05
+      angular_granularity: 0.025
+      transform_tolerance: 0.2
+      xy_goal_tolerance: 0.05
+      trans_stopped_velocity: 0.25
+      short_circuit_trajectory_evaluation: True
+      stateful: True
+      critics: ["RotateToGoal", "Oscillation", "BaseObstacle", "GoalAlign", "PathAlign", "PathDist", "GoalDist"]
+      BaseObstacle.scale: 0.02
+      PathAlign.scale: 32.0
+      PathAlign.forward_point_distance: 0.1
+      GoalAlign.scale: 24.0
+      GoalAlign.forward_point_distance: 0.1
+      PathDist.scale: 32.0
+      GoalDist.scale: 24.0
+      RotateToGoal.scale: 32.0
+      RotateToGoal.slowing_factor: 5.0
+      RotateToGoal.lookahead_time: -1.0
+      
+controller_server_rclcpp_node:
+  ros__parameters:
+    use_sim_time: False
+
+
+
+
+
+
+
+
+
+
+
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      update_frequency: 5.0
+      publish_frequency: 2.0
+      global_frame: odom
+      robot_base_frame: base_footprint
+      use_sim_time: True
+      rolling_window: true
+      width: 1 # 3 [int]
+      height: 1 # 3 [int]
+      resolution: 0.08 # 0.05 <--- Increase to 0.1 for less detail / more speed
+      robot_radius: 0.1
+      plugins: ["obstacle_layer", "voxel_layer", "inflation_layer"]
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        inflation_radius: 0.5 # 1.0
+        cost_scaling_factor: 3.0
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: True
+        observation_sources: scan
+        scan:
+          topic: /scan
+          max_obstacle_height: 2.0
+          clearing: True
+          marking: True
+          data_type: "LaserScan"
+      voxel_layer:
+        plugin: "nav2_costmap_2d::VoxelLayer"
+        enabled: True
+        publish_voxel_map: True
+        origin_z: 0.0
+        z_resolution: 0.05
+        z_voxels: 16
+        max_obstacle_height: 2.0
+        mark_threshold: 0
+        observation_sources: scan
+        scan:
+          topic: /scan
+          max_obstacle_height: 2.0
+          clearing: True
+          marking: True
+          data_type: "LaserScan"
+          raytrace_max_range: 3.0
+          raytrace_min_range: 0.0
+          obstacle_max_range: 2.5
+          obstacle_min_range: 0.0
+      static_layer:
+        map_subscribe_transient_local: True
+      always_send_full_costmap: True
+
+  local_costmap_client:
+    ros__parameters:
+      use_sim_time: True
+
+  local_costmap_rclcpp_node:
+    ros__parameters:
+      use_sim_time: True
+
+
+
+
+
+
+
+
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      update_frequency: 1.0
+      publish_frequency: 1.0
+      global_frame: map
+      robot_base_frame: base_footprint
+      use_sim_time: True
+      robot_radius: 0.22
+      resolution: 0.05
+      track_unknown_space: true
+      plugins: ["static_layer", "obstacle_layer", "voxel_layer", "inflation_layer"]
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: True
+        observation_sources: scan
+        scan:
+          topic: /scan
+          max_obstacle_height: 2.0
+          clearing: True
+          marking: True
+          data_type: "LaserScan"
+          raytrace_max_range: 3.0
+          raytrace_min_range: 0.0
+          obstacle_max_range: 2.5
+          obstacle_min_range: 0.0
+      voxel_layer:
+        plugin: "nav2_costmap_2d::VoxelLayer"
+        enabled: True
+        publish_voxel_map: True
+        origin_z: 0.0
+        z_resolution: 0.05
+        z_voxels: 16
+        max_obstacle_height: 2.0
+        mark_threshold: 0
+        observation_sources: scan
+        scan:
+          topic: /scan
+          max_obstacle_height: 2.0
+          clearing: True
+          marking: True
+          data_type: "LaserScan"
+          raytrace_max_range: 3.0
+          raytrace_min_range: 0.0
+          obstacle_max_range: 2.5
+          obstacle_min_range: 0.0
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: True
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 3.0
+        inflation_radius: 0.22 # 0.55
+      always_send_full_costmap: True
+
+  global_costmap_client:
+    ros__parameters:
+      use_sim_time: True
+      
+  global_costmap_rclcpp_node:
+    ros__parameters:
+      use_sim_time: True
+
+
+
+
+
+
+map_server:
+  ros__parameters:
+    use_sim_time: True
+    yaml_filename: "/home/viro_ws/src/viro/viro_launch/maps/environment_map.yaml" 
+
+map_saver:
+  ros__parameters:
+    use_sim_time: True
+    save_map_timeout: 5.0
+    free_thresh_default: 0.25
+    occupied_thresh_default: 0.65
+    map_subscribe_transient_local: True
+
+
+
+
+
+
+
+
+
+
+
+planner_server:
+  ros__parameters:
+    expected_planner_frequency: 20.0
+    use_sim_time: True
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_navfn_planner/NavfnPlanner"
+      tolerance: 0.5
+      use_astar: false
+      allow_unknown: true
+
+planner_server_rclcpp_node:
+  ros__parameters:
+    use_sim_time: True
+
+
+
+
+
+
+
+
+smoother_server:
+  ros__parameters:
+    use_sim_time: True
+    smoother_plugins: ["simple_smoother"]
+    simple_smoother:
+      plugin: "nav2_smoother::SimpleSmoother"
+      tolerance: 1.0e-10
+      max_its: 1000
+      do_refinement: True
+
+
+
+# recoveries_server:
+#   ros__parameters:
+#     costmap_topic: local_costmap/costmap_raw
+#     footprint_topic: local_costmap/published_footprint
+#     cycle_frequency: 10.0
+#     recovery_plugins: ["spin", "backup", "wait"]
+#     spin:
+#       plugin: "nav2_recoveries/Spin"
+#     backup:
+#       plugin: "nav2_recoveries/BackUp"
+#     wait:
+#       plugin: "nav2_recoveries/Wait"
+#     global_frame: odom
+#     robot_base_frame: base_link
+#     transform_timeout: 0.1
+#     use_sim_time: true
+#     simulate_ahead_time: 2.0
+#     max_rotational_vel: 1.0
+#     min_rotational_vel: 0.4
+#     rotational_acc_lim: 3.2
+
+behavior_server:
+  ros__parameters:
+    costmap_topic: local_costmap/costmap_raw
+    footprint_topic: local_costmap/published_footprint
+    cycle_frequency: 10.0
+    behavior_plugins: ["spin", "backup", "drive_on_heading", "assisted_teleop", "wait"]
+    spin:
+      plugin: "nav2_behaviors/Spin"
+    backup:
+      plugin: "nav2_behaviors/BackUp"
+    drive_on_heading:
+      plugin: "nav2_behaviors/DriveOnHeading"
+    wait:
+      plugin: "nav2_behaviors/Wait"
+    assisted_teleop:
+      plugin: "nav2_behaviors/AssistedTeleop"
+    global_frame: odom
+    robot_base_frame: base_footprint
+    transform_tolerance: 0.1
+    use_sim_time: true
+    simulate_ahead_time: 2.0
+    max_rotational_vel: 1.0
+    min_rotational_vel: 0.4
+    rotational_acc_lim: 3.2
+
+
+
+
+
+
+robot_state_publisher:
+  ros__parameters:
+    use_sim_time: True
+
+
+
+
+
+waypoint_follower:
+  ros__parameters:
+    loop_rate: 2000
+    stop_on_failure: false
+    waypoint_task_executor_plugin: "wait_at_waypoint"   
+    wait_at_waypoint:
+      plugin: "nav2_waypoint_follower::WaitAtWaypoint"
+      enabled: True
+      waypoint_pause_duration: 200
+
+
+
+
+
+velocity_smoother:
+  ros__parameters:
+    use_sim_time: True
+    smoothing_frequency: 20.0
+    scale_velocities: False
+    feedback: "OPEN_LOOP"
+    max_velocity: [0.26, 0.0, 1.0]
+    min_velocity: [-0.26, 0.0, -1.0]
+    max_accel: [2.5, 0.0, 3.2]
+    max_decel: [-2.5, 0.0, -3.2]
+    odom_topic: "odom"
+    odom_duration: 0.1
+    deadband_velocity: [0.0, 0.0, 0.0]
+    velocity_timeout: 1.0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# bt_navigator:
+#     ros__parameters:
+#         global_frame: map
+#         robot_base_frame: base_link
+#         odom_topic: /odom
+#         bt_loop_duration: 10 # ms
+#         default_server_timeout: 20 # ms
+#         wait_for_server_timeout: 1000 # ms
+#         action_server_result_timeout: 60.0 # s
+#         transform_tolerance: 0.1 # s
+#         navigators: ["navigate_to_pose", "navigate_through_poses"]
+#         navigate_to_pose:
+#             plugin: "nav2_bt_navigator/NavigateToPoseNavigator"
+#         navigate_through_poses:
+#             plugin: "nav2_bt_navigator/NavigateThroughPosesNavigator"
+#         # default behavior tree definitions
+#         #default_nav_to_pose_bt_xml: $(find-pkg-share nav2_bt_navigator)/behavior_trees/navigate_to_pose_w_replanning_and_recovery.xml
+#         default_nav_through_poses_bt_xml: $(find-pkg-share nav2_bt_navigator)/behavior_trees/navigate_through_poses_w_replanning_and_recovery.xml
+#         # custom behavior tree definition
+#         # default_nav_to_pose_bt_xml: $(find-pkg-share nav2_core)/params/bt_nav2pose.xml
+        
+#         plugin_lib_names:
+#             - nav2_compute_path_to_pose_action_bt_node
+#             - nav2_compute_path_through_poses_action_bt_node
+#             - nav2_smooth_path_action_bt_node
+#             - nav2_follow_path_action_bt_node
+#             - nav2_spin_action_bt_node
+#             - nav2_wait_action_bt_node
+#             - nav2_assisted_teleop_action_bt_node
+#             - nav2_back_up_action_bt_node
+#             - nav2_drive_on_heading_bt_node
+#             - nav2_clear_costmap_service_bt_node
+#             - nav2_is_stuck_condition_bt_node
+#             - nav2_goal_reached_condition_bt_node
+#             - nav2_goal_updated_condition_bt_node
+#             - nav2_globally_updated_goal_condition_bt_node
+#             - nav2_is_path_valid_condition_bt_node
+#             - nav2_are_error_codes_active_condition_bt_node
+#             - nav2_would_a_controller_recovery_help_condition_bt_node
+#             - nav2_would_a_planner_recovery_help_condition_bt_node
+#             - nav2_would_a_smoother_recovery_help_condition_bt_node
+#             - nav2_initial_pose_received_condition_bt_node
+#             - nav2_reinitialize_global_localization_service_bt_node
+#             - nav2_rate_controller_bt_node
+#             - nav2_distance_controller_bt_node
+#             - nav2_speed_controller_bt_node
+#             - nav2_truncate_path_action_bt_node
+#             - nav2_truncate_path_local_action_bt_node
+#             - nav2_goal_updater_node_bt_node
+#             - nav2_recovery_node_bt_node
+#             - nav2_pipeline_sequence_bt_node
+#             - nav2_round_robin_node_bt_node
+#             - nav2_transform_available_condition_bt_node
+#             - nav2_time_expired_condition_bt_node
+#             - nav2_path_expiring_timer_condition
+#             - nav2_distance_traveled_condition_bt_node
+#             - nav2_single_trigger_bt_node
+#             - nav2_goal_updated_controller_bt_node
+#             - nav2_is_battery_low_condition_bt_node
+#             - nav2_navigate_through_poses_action_bt_node
+#             - nav2_navigate_to_pose_action_bt_node
+#             - nav2_remove_passed_goals_action_bt_node
+#             - nav2_planner_selector_bt_node
+#             - nav2_controller_selector_bt_node
+#             - nav2_goal_checker_selector_bt_node
+#             - nav2_controller_cancel_bt_node
+#             - nav2_path_longer_on_approach_bt_node
+#             - nav2_wait_cancel_bt_node
+#             - nav2_spin_cancel_bt_node
+#             - nav2_back_up_cancel_bt_node
+#             - nav2_assisted_teleop_cancel_bt_node
+#             - nav2_drive_on_heading_cancel_bt_node
+#             - nav2_is_battery_charging_condition_bt_node
+#         error_code_names:
+#             - compute_path_error_code
+#             - follow_path_error_code
+
+# controller_server:
+#     ros__parameters:
+#         controller_frequency: 20.0
+#         min_x_velocity_threshold: 0.001
+#         min_y_velocity_threshold: 0.5
+#         min_theta_velocity_threshold: 0.001
+#         failure_tolerance: 0.3
+#         progress_checker_plugins: ["progress_checker"]
+#         goal_checker_plugins: ["goal_checker"]
+#         controller_plugins: ["FollowPath"]
+#         use_realtime_priority: false
+#         odom_topic: /odom
+
+#         # Progress checker parameters
+#         progress_checker:
+#             plugin: "nav2_controller::SimpleProgressChecker"
+#             required_movement_radius: 0.3
+#             movement_time_allowance: 10.0
+#         # Goal checker parameters
+#         goal_checker:
+#             stateful: True
+#             plugin: "nav2_controller::SimpleGoalChecker"
+#             xy_goal_tolerance: 0.25
+#             yaw_goal_tolerance: 0.25
+
+#         FollowPath:
+#             # combination of 2 local planners: rotation shim controller and MPPI controller
+#             plugin: "nav2_rotation_shim_controller::RotationShimController"
+#             primary_controller: "nav2_mppi_controller::MPPIController"
+
+#             # Rotation shim controller parameters
+#             # Backup controller for rotation in place when angular heading error is larger than threshold
+#             # https://navigation.ros.org/configuration/packages/configuring-rotation-shim-controller.html
+#             angular_dist_threshold: 0.2 # (radians) threshold for switching to rotation in place
+#             forward_sampling_distance: 0.5
+#             rotate_to_heading_angular_vel: 1.8
+#             max_angular_accel: 2.0
+#             simulate_ahead_time: 3.0
+
+#             # MPPI Controller parameters: local planner (controller)
+#             # https://navigation.ros.org/configuration/packages/configuring-mppic.html
+#             time_steps: 200
+#             model_dt: 0.05
+#             batch_size: 1000
+#             vx_std: 0.2
+#             vy_std: 0.2
+#             wz_std: 0.4
+#             vx_max: 0.5
+#             vx_min: -0.5
+#             vy_max: 0.5
+#             wz_max: 1.9
+#             iteration_count: 1
+#             temperature: 0.3
+#             gamma: 0.015
+#             visualize: False # True for debugging only (will degrade performance)
+#             retry_attempt_limit: 1
+#             regenerate_noises: false
+
+#             # trajectory visualization parameters (when visualize is true)
+#             TrajectoryVisualizer:
+#                 trajectory_step: 20
+#                 time_step: 5
+#             # path handler
+#             transform_tolerance: 0.1
+#             prune_distance: 1.5
+#             enforce_path_inversion: true
+#             inversion_xy_tolerance: 0.2
+#             inversion_yaw_tolerance: 0.4
+#             # Ackermann motion model used by MPPI controller in contrast to in-place rotation shim controller
+#             motion_model: "Ackermann"
+#             AckermannConstraints:
+#                 min_turning_r: 0.2
+#             critics: [
+#                     "ConstraintCritic", #This critic penalizes trajectories that have components outside of the set dynamic or kinematic constraints
+#                     "ObstaclesCritic", #This critic incentivizes navigating away from obstacles and critical collisions using either a circular robot point-check or full SE2 footprint check.
+#                     "GoalCritic", #This critic incentivizes navigating spatially towards the goal when in reasonable proximity to goal
+#                     "GoalAngleCritic", #This critic incentivizes navigating to achieve the angle of the goal posewhen in reasonable proximity to goal
+#                     "PathAlignCritic", #This critic incentivizes aligning with the global path, if relevant. It does not implement path following behavior.
+#                     "PathFollowCritic", #This critic incentivizes making progress along the path. This is what drives the robot forward along the path.
+#                     "PathAngleCritic", #This critic penalizes trajectories at a high relative angle to the path. This helps the robot make sharp turns when necessary due to large accumulated angular errors.
+#                     "PreferForwardCritic", #This critic incentivizes moving in the forward direction, rather than reversing.
+#                     #"TwirlingCritic" # This critic penalizes unnecessary ‘twisting’ with holonomic vehicles. It adds a constraint on the rotation angle to keep it consistent.
+#                 ]
+#             ConstraintCritic:
+#                 enabled: true
+#                 cost_power: 1
+#                 cost_weight: 4.0
+#             GoalCritic:
+#                 enabled: true
+#                 cost_power: 1
+#                 cost_weight: 5.0
+#                 threshold_to_consider: 1.4
+#             GoalAngleCritic:
+#                 enabled: true
+#                 cost_power: 1
+#                 cost_weight: 3.0
+#                 threshold_to_consider: 0.5
+#             PreferForwardCritic:
+#                 enabled: true
+#                 cost_power: 1
+#                 cost_weight: 1.0
+#                 threshold_to_consider: 0.5
+#             ObstaclesCritic:
+#                 enabled: true
+#                 cost_power: 1
+#                 repulsion_weight: 1.5
+#                 critical_weight: 20.0
+#                 consider_footprint: true
+#                 collision_cost: 10000.0
+#                 collision_margin_distance: 0.5
+#                 near_goal_distance: 1.0
+#                 #inflation_radius: 0.6 # (only in Humble)
+#                 #cost_scaling_factor: 2.0 # (only in Humble)
+#             PathAlignCritic:
+#                 enabled: true
+#                 cost_power: 1
+#                 cost_weight: 20.0
+#                 max_path_occupancy_ratio: 0.05
+#                 trajectory_point_step: 3
+#                 threshold_to_consider: 1.0
+#                 offset_from_furthest: 30
+#                 use_path_orientations: true
+#             PathFollowCritic:
+#                 enabled: true
+#                 cost_power: 1
+#                 cost_weight: 4.0
+#                 offset_from_furthest: 6
+#                 threshold_to_consider: 1.4
+#             PathAngleCritic:
+#                 enabled: true
+#                 cost_power: 1
+#                 cost_weight: 4.0
+#                 offset_from_furthest: 4
+#                 threshold_to_consider: 0.5
+#                 max_angle_to_furthest: 0.7
+#                 mode: 2
+#             TwirlingCritic:
+#                 enabled: true
+#                 twirling_cost_power: 1
+#                 twirling_cost_weight: 10.0
+
+
+
+# slam_toolbox:
+#     ros__parameters:
+#         # Plugin params
+#         solver_plugin: solver_plugins::CeresSolver
+#         ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+#         ceres_preconditioner: SCHUR_JACOBI
+#         ceres_trust_strategy: LEVENBERG_MARQUARDT
+#         ceres_dogleg_type: TRADITIONAL_DOGLEG
+#         ceres_loss_function: CauchyLoss
+
+#         # ROS Parameters
+#         odom_frame: odom
+#         map_frame: map
+#         base_frame: base_footprint # --> base_footprint
+#         scan_topic: /scan # --> /scan
+#         use_map_saver: true
+#         mode: mapping #localization
+
+#         # if you'd like to immediately start continuing a map at a given pose
+#         # or at the dock, but they are mutually exclusive, if pose is given
+#         # will use pose
+#         #map_file_name: test_steve
+#         #map_start_pose: [0.0, 0.0, 0.0]
+#         #map_start_at_dock: true
+
+#         debug_logging: false
+#         throttle_scans: 1
+#         transform_publish_period: 0.02 #if 0 never publishes odom
+#         map_update_interval: 5.0
+#         resolution: 0.05
+#         max_laser_range: 16.0 #for rastering images
+#         minimum_time_interval: 0.5
+#         transform_timeout: 0.2
+#         tf_buffer_duration: 30.
+#         stack_size_to_use: 40000000 #// program needs a larger stack size to serialize large maps
+#         enable_interactive_mode: true
+
+#         # General Parameters
+#         use_scan_matching: true
+#         use_scan_barycenter: true
+#         minimum_travel_distance: 0.5
+#         minimum_travel_heading: 0.5
+#         scan_buffer_size: 10
+#         scan_buffer_maximum_scan_distance: 10.0
+#         link_match_minimum_response_fine: 0.1
+#         link_scan_maximum_distance: 1.5
+#         loop_search_maximum_distance: 3.0
+#         do_loop_closing: true
+#         loop_match_minimum_chain_size: 10
+#         loop_match_maximum_variance_coarse: 3.0
+#         loop_match_minimum_response_coarse: 0.35
+#         loop_match_minimum_response_fine: 0.45
+
+#         # Correlation Parameters - Correlation Parameters
+#         correlation_search_space_dimension: 0.5
+#         correlation_search_space_resolution: 0.01
+#         correlation_search_space_smear_deviation: 0.1
+
+#         # Correlation Parameters - Loop Closure Parameters
+#         loop_search_space_dimension: 8.0
+#         loop_search_space_resolution: 0.05
+#         loop_search_space_smear_deviation: 0.03
+
+#         # Scan Matcher Parameters
+#         distance_variance_penalty: 0.5
+#         angle_variance_penalty: 1.0
+
+#         fine_search_angle_offset: 0.00349
+#         coarse_search_angle_offset: 0.349
+#         coarse_angle_resolution: 0.0349
+#         minimum_angle_penalty: 0.9
+#         minimum_distance_penalty: 0.5
+#         use_response_expansion: true
+
+# collision_monitor:
+#     ros__parameters:
+#         base_frame_id: "base_footprint"
+#         odom_frame_id: "odom"
+#         cmd_vel_in_topic: "cmd_vel_smoothed"
+#         cmd_vel_out_topic: "cmd_vel"
+#         state_topic: "collision_monitor_state"
+#         transform_tolerance: 0.5
+#         source_timeout: 5.0
+#         base_shift_correction: True
+#         stop_pub_timeout: 2.0
+#         use_realtime_priority: false
+        
+#         polygons: ["FootprintStop", "FootprintSlowdown", "FootprintApproach"]
+#         FootprintStop:
+#             # Define a zone and a point threshold. If min_points or more obstacle points appear inside this area, stop the robot until the obstacles will disappear.
+#             type: "polygon"
+#             points: [0.48, 0.38, 0.48, -0.38, -0.48, -0.38, -0.48, 0.38]
+#             action_type: "stop"
+#             min_points: 4 # max_points: 3 for Humble
+#             visualize: True
+#             polygon_pub_topic: "/polygon_stop"
+#             enabled: True
+
+#         FootprintSlowdown:
+#             # Define a zone around the robot and slow the maximum speed for a slowdown_ratio, if min_points or more points will appear inside the area.
+#             type: "polygon"
+#             points: [0.65, 0.55, 0.65, -0.55, -0.65, -0.55, -0.65, 0.55]
+#             action_type: "slowdown"
+#             min_points: 4 # max_points: 3 for Humble
+#             slowdown_ratio: 0.5
+#             visualize: True
+#             polygon_pub_topic: "/polygon_slowdown"
+#             enabled: True
+
+#         FootprintApproach:
+#             # Using the current robot speed, estimate the time to collision to sensor data. The robot will slow such that it is now at least time_before_collision seconds to collision.
+#             type: "polygon"
+#             action_type: "approach"
+#             points: [0.70, 0.60, 0.70, -0.60, -0.70, -0.60, -0.70, 0.60]
+#             time_before_collision: 2.0
+#             simulation_time_step: 0.02
+#             min_points: 6 # max_points: 5 for Humble
+#             visualize: True
+#             enabled: False
+            
+#         observation_sources: ["scan"]
+#         scan:
+#             source_timeout: 0.2
+#             type: "scan"
+#             topic: "/scan"
+#             min_height: 0.0
+#             max_height: 2.0
+#             enabled: True

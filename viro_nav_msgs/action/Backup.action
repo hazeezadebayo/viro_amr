@@ -1,0 +1,11 @@
+# Goal
+float64 distance
+float64 speed
+---
+# Result
+bool success
+---
+# Feedback
+float64 traveled_distance
+float64 remaining_distance
+int32 navigation_status

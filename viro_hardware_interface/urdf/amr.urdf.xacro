@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<robot name="servbot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Arguments for Dynamic Configuration -->
+  <xacro:arg name="serial_port" default="/dev/ttyACM0"/>
+
+  <!-- Base footprint (Ground Reference) -->
+  <link name="base_footprint"/>
+
+  <!-- Base link -->
+  <link name="base_link"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.0325" rpy="0 0 0"/> <!-- Offset by wheel radius -->
+  </joint>
+
+  <link name="left_wheel_link"/>
+  <link name="right_wheel_link"/>
+
+  <!-- Left wheel joint -->
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel_link"/>
+    <origin xyz="-0.054 -0.121  0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- Right wheel joint -->
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel_link"/>
+    <origin xyz="-0.054 0.121 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="imu_link"/>
+  
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="-0.021 0.024 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ROS 2 Control Hardware Configuration -->
+  <ros2_control name="ViroHardware" type="system">
+    <hardware>
+      <!-- Updated to use the new modular ViroHardwareInterface plugin -->
+      <plugin>viro_hardware/ViroHardwareInterface</plugin>
+      
+      <!-- High-precision parameters used for orchestration -->
+      <param name="serial_port">$(arg serial_port)</param>
+      <param name="baud_rate">115200</param>
+      <param name="wheel_radius">0.0325</param>
+      <param name="wheel_separation">0.252</param>
+      <param name="ticks_per_revolution">400</param>
+      <param name="left_wheel_name">left_wheel_joint</param>
+      <param name="right_wheel_name">right_wheel_joint</param>
+      <param name="imu_sensor_name">imu_sensor</param>
+    </hardware>
+
+    <joint name="left_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="right_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <sensor name="imu_sensor">
+      <state_interface name="linear_acceleration.x"/>
+      <state_interface name="linear_acceleration.y"/>
+      <state_interface name="linear_acceleration.z"/>
+      <state_interface name="angular_velocity.x"/>
+      <state_interface name="angular_velocity.y"/>
+      <state_interface name="angular_velocity.z"/>
+      <state_interface name="orientation.x"/>
+      <state_interface name="orientation.y"/>
+      <state_interface name="orientation.z"/>
+      <state_interface name="orientation.w"/>
+    </sensor>
+  </ros2_control>
+
+</robot>

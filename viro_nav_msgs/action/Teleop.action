@@ -1,0 +1,11 @@
+# Goal
+float64 duration_sec
+float64 linear_speed
+float64 angular_speed
+---
+# Result
+bool success
+---
+# Feedback
+string last_command
+int32 navigation_status

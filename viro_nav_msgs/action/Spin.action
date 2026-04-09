@@ -1,0 +1,11 @@
+# Goal
+float64 target_angle
+float64 angular_speed
+---
+# Result
+bool success
+---
+# Feedback
+float64 rotated_angle
+float64 remaining_angle
+int32 navigation_status

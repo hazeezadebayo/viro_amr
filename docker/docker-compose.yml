@@ -1,0 +1,27 @@
+services:
+  viro_amr:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: viro_amr_container
+    volumes:
+      - ../docker/entrypoint.sh:/entrypoint.sh
+      - ..:/home/viro_ws/src/viro
+      - build_cache:/home/viro_ws/build
+      - install_cache:/home/viro_ws/install
+      - log_cache:/home/viro_ws/log
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    environment:
+      - DISPLAY=$DISPLAY
+      - TURTLEBOT3_MODEL=burger
+      - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+      - VIRO_MODE=${VIRO_MODE:-navigation}
+      - RUN_TESTS=true
+    network_mode: host
+    privileged: true
+    stdin_open: true
+    tty: true
+volumes:
+  build_cache:
+  install_cache:
+  log_cache:

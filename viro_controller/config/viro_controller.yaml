@@ -1,0 +1,12 @@
+viro_controller:
+  ros__parameters:
+    mpc.delta_time: 0.1
+    mpc.predictive_horizon_num: 10
+    mpc.target_velocity: 0.3
+    mpc.lower_bound_linear_velocity: 0.0
+    mpc.lower_bound_angular_velocity: -3.14159265358979323846
+    mpc.upper_bound_linear_velocity: 0.3
+    mpc.upper_bound_angular_velocity: 3.14159265358979323846
+    mpc.max_num_iterations: 100
+    mpc.recovery_rotate_velocity: 0.3
+    mpc.limit_absolute_rotate_velocity: 1.0

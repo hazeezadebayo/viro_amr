@@ -1,0 +1,37 @@
+waypoints:
+  - id: 1
+    position:
+      x: 8.7221660614013672
+      y: 8.3527126312255859
+    euler_angle:
+      z: 0
+  - id: 2
+    position:
+      x: 11.304292678833008
+      y: 8.4227027893066406
+    euler_angle:
+      z: 0
+  - id: 3
+    position:
+      x: 11.815327644348145
+      y: 10.003898620605469
+    euler_angle:
+      z: 0
+  - id: 4
+    position:
+      x: 11.341677665710449
+      y: 11.579950332641602
+    euler_angle:
+      z: 0
+  - id: 5
+    position:
+      x: 8.8107309341430664
+      y: 11.667123794555664
+    euler_angle:
+      z: 0
+  - id: 6
+    position:
+      x: 7.7208652496337891
+      y: 10.004589080810547
+    euler_angle:
+      z: 0

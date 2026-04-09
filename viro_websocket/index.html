@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>"Testing Webpage"</title>
+    <script type="text/javascript" src="node_modules/roslib/build/roslib.min.js"></script>
+    <script type="text/javascript" src="ros_demo.js"></script>
+  </head>
+  <body>
+    <h1>Rosbridge demo</h1>
+
+    <p>To see this page update:</p>
+    <ul>
+      <li>Run a Rosbridge connection at <code>ws://localhost:9090</code></li>
+      <li>Start publishing ROS messages to <code>/my_topic</code></li>
+    </ul>
+
+    <p>View the full tutorial at <a href="https://foxglove.dev/blog/using-rosbridge-with-ros1" target="_blank">Using Rosbridge with ROS 1</a> or <a href="https://foxglove.dev/blog/using-rosbridge-with-ros2" target="_blank">Using Rosbridge with ROS 2</a>.</p>
+
+    <hr/>
+
+    <p>Connection: <span id="status" style="font-weight: bold;">N/A</span></p>
+    <p>testing text</p>
+    <button id="publishTopic" onclick="publishMessage()">Publish Message</button>
+    <p><code>/my_topic</code> messages received: <ul id="messages" style="font-weight: bold;"></ul></p>
+
+    <div class="container">
+
+      <h1>TurtleBot Control</h1>
+
+      <div class="direction-buttons">
+
+          <button id="forward" onclick="sendCommand({ linear: 0.5, angular: 0.0 })">Forward</button>
+
+      </div>
+
+      <div class="direction-buttons">
+
+          <button id="left" onclick="sendCommand({ linear: 0.0, angular: 0.5 })">Left</button>
+
+          <button id="stop" onclick="sendCommand({ linear: 0.0, angular: 0.0 })">Stop</button>
+
+          <button id="right" onclick="sendCommand({ linear: 0.0, angular: -0.5 })">Right</button>
+
+      </div>
+
+      <div class="direction-buttons">
+
+          <button id="backward" onclick="sendCommand({ linear: -0.5, angular: 0 })">Backward</button>
+
+      </div>
+
+  </div>
+
+  </body>
+</html>
